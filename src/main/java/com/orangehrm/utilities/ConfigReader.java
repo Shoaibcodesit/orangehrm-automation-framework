@@ -1,7 +1,7 @@
 package com.orangehrm.utilities;
 
-import java.io.FileInputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.util.Properties;
 
 public class ConfigReader {
@@ -10,9 +10,12 @@ public class ConfigReader {
 	
 	static {
 		
-		try(FileInputStream fis = new FileInputStream("/orangehrm-automation-framework/src/test/resources/config.properties"))
+		try(InputStream is = ConfigReader.class.getClassLoader().getResourceAsStream("config.properties"))
 		{
-			properties.load(fis);
+			if(is == null) {
+				throw new RuntimeException("config.properties file not found");
+			}
+			properties.load(is);
 		}
 		
 		catch(IOException e)
